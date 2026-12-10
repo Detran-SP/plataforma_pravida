@@ -2,9 +2,9 @@
 
 Este projeto reúne a área interna de acompanhamento e a prévia do portal do município em uma aplicação local. Abra `index.html` no navegador. A tela inicial oferece **Visualização do município** e **Visualização interna**. Se o navegador impedir o armazenamento de arquivos locais, execute `python3 -m http.server 8000` nesta pasta e acesse `http://localhost:8000`.
 
-## Estado inicial
+## Protocolos publicados e estado inicial
 
-A aplicação inicia sem protocolos, números SRV, respostas, documentos ou pontos de intervenção pré-cadastrados. Os antigos registros de demonstração e rascunhos são removidos do armazenamento local ao abrir esta versão; os arquivos vinculados à versão anterior são excluídos do IndexedDB. As alterações feitas no **Editor do formulário** permanecem neste navegador. Novos envios feitos depois da limpeza ficam salvos localmente.
+Cinco protocolos fictícios de São Paulo, Campinas, Santos, Ribeirão Preto e São José dos Campos estão em `public-records.js`. Eles aparecem para qualquer pessoa que abra a aplicação, inclusive no GitHub Pages, com pontos no mapa e identificação de demonstração. Registros feitos no navegador continuam locais e, quando possuem o mesmo número PRV de um protocolo publicado, prevalecem naquele navegador. Alterações feitas na página não são sincronizadas com o repositório. Os antigos registros de demonstração e rascunhos são removidos do armazenamento local ao abrir esta versão; os arquivos vinculados à versão anterior são excluídos do IndexedDB. As alterações feitas no **Editor do formulário** permanecem neste navegador.
 
 A lista de municípios e seus limites no mapa são dados geográficos de referência, não registros de propostas. Não há conexão com a base original de protocolos SRV. O SRV é opcional nesta demonstração; quando informado, seu formato (`SRV` seguido de números) e a duplicidade são verificados neste navegador. Envios sem SRV podem ser consultados pelo registro PRV do comprovante.
 
@@ -33,6 +33,6 @@ Ao abrir o protocolo, a equipe vê todas as respostas, o checklist, a localizaç
 
 ## Dados e limites desta versão
 
-Registros, rascunhos, análise e configuração do formulário ficam no `localStorage` deste navegador. Arquivos selecionados em **Documentos** ficam no `IndexedDB` local; arquivos do relatório preliminar registram apenas nomes, data e legenda quando aplicáveis. Não há servidor, autenticação, compartilhamento entre computadores, consulta ao SRV original nem envio de documentos para um serviço externo. A verificação de conteúdo, assinatura e modelo dos PDFs é manual nesta versão.
+Os protocolos publicados ficam no código; novos registros, rascunhos, análises e configuração do formulário ficam no `localStorage` deste navegador. Arquivos selecionados em **Documentos** ficam no `IndexedDB` local e não acompanham os protocolos publicados; para visitantes, aparecem apenas seus nomes. Arquivos do relatório preliminar registram apenas nomes, data e legenda quando aplicáveis. Não há servidor, autenticação, sincronização de alterações entre computadores, consulta ao SRV original nem envio de documentos para um serviço externo. A verificação de conteúdo, assinatura e modelo dos PDFs é manual nesta versão.
 
 O mapa viário usa OpenStreetMap por meio do OpenFreeMap e precisa de internet para mostrar as ruas. Sem conexão, o mapa local ainda mostra os limites municipais. A geometria local é gerada por `generate_data.py`; se o CSV do relatório mudar, execute `python3 generate_report.py` para atualizar `report-data.js`.
